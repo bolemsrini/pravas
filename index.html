@@ -432,5 +432,33 @@
     });
   }
 </script>
+
+<!-- Hidden audio player -->
+<audio id="welcome-audio" src="images/estimate.wav" preload="auto"></audio>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const audio = document.getElementById("welcome-audio");
+    audio.volume = 0.5; // Set volume (0.0 to 1.0)
+
+    // Attempt immediate autoplay
+    const playPromise = audio.play();
+
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Browser blocked autoplay; play on the user's first interaction instead
+        const startAudioOnInteraction = () => {
+          audio.play();
+          document.removeEventListener("click", startAudioOnInteraction);
+          document.removeEventListener("touchstart", startAudioOnInteraction);
+        };
+
+        document.addEventListener("click", startAudioOnInteraction);
+        document.addEventListener("touchstart", startAudioOnInteraction);
+      });
+    }
+  });
+</script>
+  
 </body>
 </html>
